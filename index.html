@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Ba2 Labs — Apps &amp; Games</title>
-  <meta name="description" content="Solo indie app &amp; game studio. Pre-register for Soul Reaper: AFK Legends or download AllDocs on Google Play.">
+  <meta name="description" content="Solo indie app &amp; game studio. Download Soul Reaper: AFK Legends free on iOS &amp; Android, or get AllDocs on Google Play.">
   <meta property="og:title" content="Ba2 Labs — Indie App &amp; Game Studio">
-  <meta property="og:description" content="Pre-register for Soul Reaper: AFK Legends &amp; explore AllDocs.">
+  <meta property="og:description" content="Soul Reaper: AFK Legends is OUT NOW on iOS &amp; Android! Download free.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://go.ba2labs.com/">
   <meta name="theme-color" content="#09090B">
@@ -15,13 +15,11 @@
     :root {
       --bg: #09090B;
       --card: #121318;
-      --card-hover: #181922;
       --border: rgba(243, 239, 230, 0.11);
       --ivory: #F3EFE6;
       --muted: #A19E97;
       --gold: #F2B944;
-      --crimson: #B91C2E;
-      --crimson-glow: rgba(185, 28, 46, 0.32);
+      --crimson-glow: rgba(185, 28, 46, 0.34);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -36,8 +34,8 @@
       justify-content: center;
       padding: 28px 18px 44px;
       background-image:
-        radial-gradient(620px 360px at 50% -60px, rgba(242, 185, 68, 0.10), transparent 70%),
-        radial-gradient(520px 420px at 50% 35%, rgba(185, 28, 46, 0.08), transparent 72%);
+        radial-gradient(620px 360px at 50% -60px, rgba(242, 185, 68, 0.11), transparent 70%),
+        radial-gradient(520px 420px at 50% 35%, rgba(185, 28, 46, 0.09), transparent 72%);
     }
     .wrap {
       width: 100%;
@@ -92,18 +90,12 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 18px 18px 16px;
-      transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease;
-      position: relative;
-      overflow: hidden;
+      transition: transform 0.14s ease, border-color 0.16s ease;
     }
-    .card:active { transform: scale(0.985); }
     .card.featured {
-      border-color: rgba(242, 185, 68, 0.45);
-      background: linear-gradient(155deg, #1A1217 0%, #121218 65%);
+      border-color: rgba(242, 185, 68, 0.50);
+      background: linear-gradient(155deg, #1B1217 0%, #121218 65%);
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(242, 185, 68, 0.10) inset;
-    }
-    .card.featured:hover {
-      border-color: rgba(242, 185, 68, 0.78);
     }
     .card-top {
       display: flex;
@@ -124,9 +116,9 @@
       border-radius: 999px;
     }
     .pill.crimson {
-      background: rgba(185, 28, 46, 0.28);
-      color: #FFD9AE;
-      border: 1px solid rgba(242, 185, 68, 0.45);
+      background: rgba(185, 28, 46, 0.30);
+      color: #FFE0B8;
+      border: 1px solid rgba(242, 185, 68, 0.50);
     }
     .pill.slate {
       background: rgba(243, 239, 230, 0.08);
@@ -151,6 +143,11 @@
       color: #B6B2AA;
       margin-bottom: 14px;
     }
+    .cta-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
     .cta-btn {
       width: 100%;
       display: flex;
@@ -161,36 +158,32 @@
       border-radius: 13px;
       font-size: 14.5px;
       font-weight: 700;
+      text-decoration: none;
       letter-spacing: 0.01em;
+      transition: transform 0.12s ease;
     }
+    .cta-btn:active { transform: scale(0.985); }
     .cta-btn.primary {
       background: linear-gradient(180deg, #C82034 0%, #9E1626 100%);
       color: #FFF9EE;
-      border: 1px solid rgba(242, 185, 68, 0.6);
+      border: 1px solid rgba(242, 185, 68, 0.65);
       box-shadow: 0 6px 20px var(--crimson-glow);
+    }
+    .cta-btn.apple {
+      background: #F3EFE6;
+      color: #09090B;
+      border: 1px solid rgba(243, 239, 230, 0.9);
     }
     .cta-btn.secondary {
       background: rgba(243, 239, 230, 0.09);
       color: var(--ivory);
       border: 1px solid rgba(243, 239, 230, 0.18);
     }
-    .ios-note {
-      margin-top: 9px;
+    .sub-note {
+      margin-top: 10px;
       font-size: 11.5px;
       color: #9A958E;
       text-align: center;
-    }
-    .hint {
-      width: 100%;
-      background: rgba(242, 185, 68, 0.08);
-      border: 1px solid rgba(242, 185, 68, 0.24);
-      border-radius: 14px;
-      padding: 11px 14px;
-      font-size: 12px;
-      line-height: 1.45;
-      color: #DDD4C2;
-      text-align: center;
-      display: none;
     }
     .footer-links {
       margin-top: 8px;
@@ -200,16 +193,9 @@
       gap: 10px 16px;
       font-size: 12.5px;
     }
-    .footer-links a {
-      color: var(--muted);
-      text-decoration: none;
-    }
+    .footer-links a { color: var(--muted); text-decoration: none; }
     .footer-links a:hover { color: var(--gold); }
-    .copy {
-      margin-top: 4px;
-      font-size: 11.5px;
-      color: #63615E;
-    }
+    .copy { margin-top: 4px; font-size: 11.5px; color: #63615E; }
   </style>
 </head>
 <body>
@@ -229,19 +215,20 @@
       <p class="tagline" id="t-tagline">Solo Indie App &amp; Game Studio</p>
     </header>
 
-    <div class="hint" id="ig-hint"></div>
-
-    <!-- CARD 1: SOUL REAPER: AFK LEGENDS -->
-    <a class="card featured" id="link-soulreaper" href="/soulreaper">
+    <!-- CARD 1: SOUL REAPER: AFK LEGENDS (LIVE ON BOTH iOS & ANDROID!) -->
+    <section class="card featured">
       <div class="card-top">
-        <span class="pill crimson" id="t-sr-badge">PRE-REGISTRATION LIVE</span>
-        <span class="store-tag">Android • iOS Soon</span>
+        <span class="pill crimson" id="t-sr-badge">OUT NOW • FREE</span>
+        <span class="store-tag">iOS &amp; Android</span>
       </div>
       <h2>Soul Reaper: AFK Legends</h2>
       <p id="t-sr-desc">Dark-fantasy pixel AFK RPG. 9 heroes, 5 gothic realms, giant bosses &amp; zero forced ads.</p>
-      <div class="cta-btn primary" id="t-sr-cta">Open in Google Play →</div>
-      <div class="ios-note" id="t-sr-ios">Auto-installs on launch • Free to play</div>
-    </a>
+      <div class="cta-row" id="sr-buttons">
+        <a class="cta-btn primary" id="btn-sr-play" href="/soulreaper">Download on Google Play →</a>
+        <a class="cta-btn apple" id="btn-sr-ios" href="https://apps.apple.com/app/id6848526248">Download on App Store →</a>
+      </div>
+      <div class="sub-note" id="t-sr-note">Free to play • Zero forced ads • Offline AFK progress</div>
+    </section>
 
     <!-- CARD 2: ALLDOCS -->
     <a class="card" id="link-alldocs" href="/alldocs">
@@ -267,42 +254,49 @@
       var ua = navigator.userAgent || "";
       var isAndroid = /Android/i.test(ua);
       var isIOS = /iPhone|iPad|iPod/i.test(ua);
-      var isInApp = /Instagram|FBAN|FBAV|TikTok|BytedanceWebview/i.test(ua);
 
-      if (isTR) {
-        document.documentElement.lang = "tr";
-        document.getElementById("t-tagline").textContent = "Bağımsız Uygulama & Oyun Stüdyosu";
-        document.getElementById("t-sr-badge").textContent = "ÖN KAYIT AÇILDI";
-        document.getElementById("t-sr-desc").textContent = "Karanlık fantezi piksel AFK RPG. 9 kahraman, 5 gotik diyar, dev bosslar ve sıfır zorunlu reklam.";
-        document.getElementById("t-sr-cta").textContent = "Google Play'de Ön Kayıt Ol →";
-        document.getElementById("t-sr-ios").textContent = "Çıkışta otomatik insin • Ücretsiz (iOS çok yakında)";
-        document.getElementById("t-ad-badge").textContent = "ÜRETKENLİK UYGULAMASI";
-        document.getElementById("t-ad-desc").textContent = "Hızlı ve temiz belge yönetimi — PDF tara, oku, düzenle ve düzenini koru.";
-        document.getElementById("t-ad-cta").textContent = "Google Play'de İndir →";
-        document.getElementById("t-privacy").textContent = "Gizlilik & Destek";
-      }
+      var IOS_URL = "https://apps.apple.com/app/id6848526248";
 
-      function buildStoreHref(pkg, utm) {
+      function buildPlayHref(pkg, utm) {
         var webUrl = "https://play.google.com/store/apps/details?id=" + pkg + "&" + utm;
         if (isAndroid) {
-          var fallback = encodeURIComponent(webUrl);
-          var ref = encodeURIComponent(utm);
-          return "intent://details?id=" + pkg + "&referrer=" + ref + "#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=" + fallback + ";end";
+          return "intent://details?id=" + pkg + "&referrer=" + encodeURIComponent(utm) +
+            "#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=" +
+            encodeURIComponent(webUrl) + ";end";
         }
         return webUrl;
       }
 
-      var srEl = document.getElementById("link-soulreaper");
+      var btnPlay = document.getElementById("btn-sr-play");
+      var btnIos = document.getElementById("btn-sr-ios");
       var adEl = document.getElementById("link-alldocs");
-      srEl.href = buildStoreHref("com.ba2labs.soulreaper", "utm_source=instagram&utm_medium=bio&utm_campaign=go_hub");
-      adEl.href = buildStoreHref("com.ba2labs.alldocs", "utm_source=instagram&utm_medium=bio&utm_campaign=go_hub");
 
-      if (isIOS && isInApp) {
-        var hint = document.getElementById("ig-hint");
-        hint.style.display = "block";
-        hint.textContent = isTR
-          ? "iPhone'da App Store sürümü incelemede (çok yakında!). Aşağıdan Google Play sayfasını inceleyebilirsin."
-          : "iOS App Store version is currently in review (coming very soon!). Preview the Google Play page below.";
+      btnPlay.href = buildPlayHref("com.ba2labs.soulreaper", "utm_source=instagram&utm_medium=bio&utm_campaign=launch_hub");
+      btnIos.href = IOS_URL;
+      adEl.href = buildPlayHref("com.ba2labs.alldocs", "utm_source=instagram&utm_medium=bio&utm_campaign=launch_hub");
+
+      // Smart device ordering: iOS users see App Store first & crimson; Android users see Google Play first & crimson!
+      var row = document.getElementById("sr-buttons");
+      if (isIOS) {
+        btnIos.className = "cta-btn primary";
+        btnPlay.className = "cta-btn secondary";
+        row.insertBefore(btnIos, btnPlay);
+      } else if (isAndroid) {
+        btnIos.className = "cta-btn secondary";
+      }
+
+      if (isTR) {
+        document.documentElement.lang = "tr";
+        document.getElementById("t-tagline").textContent = "Bağımsız Uygulama & Oyun Stüdyosu";
+        document.getElementById("t-sr-badge").textContent = "ŞİMDİ YAYINDA • ÜCRETSİZ";
+        document.getElementById("t-sr-desc").textContent = "Karanlık fantezi piksel AFK RPG. 9 kahraman, 5 gotik diyar, dev bosslar ve sıfır zorunlu reklam.";
+        btnPlay.textContent = "Google Play'de Ücretsiz İndir →";
+        btnIos.textContent = "App Store'da Ücretsiz İndir →";
+        document.getElementById("t-sr-note").textContent = "Ücretsiz • Zorunlu reklam yok • Çevrimdışı AFK kazanç";
+        document.getElementById("t-ad-badge").textContent = "ÜRETKENLİK UYGULAMASI";
+        document.getElementById("t-ad-desc").textContent = "Hızlı ve temiz belge yönetimi — PDF tara, oku, düzenle ve düzenini koru.";
+        document.getElementById("t-ad-cta").textContent = "Google Play'de İndir →";
+        document.getElementById("t-privacy").textContent = "Gizlilik & Destek";
       }
     })();
   </script>

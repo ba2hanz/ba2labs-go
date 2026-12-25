@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Soul Reaper: AFK Legends — Google Play</title>
-  <meta property="og:title" content="Soul Reaper: AFK Legends — Pre-Register Now">
+  <title>Soul Reaper: AFK Legends — Download Free (iOS &amp; Android)</title>
+  <meta property="og:title" content="Soul Reaper: AFK Legends — Out Now Free on iOS &amp; Android!">
   <meta property="og:description" content="Dark-fantasy pixel AFK RPG with 9 heroes, 5 gothic realms &amp; zero forced ads.">
   <meta name="theme-color" content="#09090B">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -29,23 +29,27 @@
       display: block; width: 100%; padding: 14px 18px; border-radius: 14px;
       background: linear-gradient(180deg, #C82034 0%, #9E1626 100%);
       color: #FFF9EE; font-weight: 700; font-size: 15px; text-decoration: none;
-      border: 1px solid rgba(242,185,68,.6); margin-bottom: 12px;
+      border: 1px solid rgba(242,185,68,.65); margin-bottom: 10px;
     }
-    .sub { display: inline-block; color: #A6A29B; font-size: 13px; text-decoration: none; margin-top: 6px; }
+    .btn.alt {
+      background: rgba(243,239,230,.09);
+      border-color: rgba(243,239,230,.18);
+    }
+    .sub { display: inline-block; color: #A6A29B; font-size: 13px; text-decoration: none; margin-top: 8px; }
   </style>
 </head>
 <body>
   <div class="box">
     <div class="logo"><img src="/favicon.svg" alt="Ba2 Labs" width="68" height="68"></div>
-    <h1 id="t-h1">Opening Google Play...</h1>
+    <h1 id="t-h1">Opening Store...</h1>
     <p id="t-p">Redirecting you to <strong>Soul Reaper: AFK Legends</strong>.</p>
-    <a class="btn" id="open-btn" href="https://play.google.com/store/apps/details?id=com.ba2labs.soulreaper">Open in Google Play →</a>
+    <a class="btn" id="open-btn" href="https://play.google.com/store/apps/details?id=com.ba2labs.soulreaper">Download Free →</a>
+    <a class="btn alt" id="alt-btn" href="https://apps.apple.com/app/id6848526248">App Store (iOS) →</a>
     <a class="sub" href="/" id="t-all">← All Ba2 Labs Apps &amp; Games</a>
   </div>
   <script>
     (function () {
       var PKG = "com.ba2labs.soulreaper";
-      var IOS_LIVE = false; // Flip to true once Apple approves Version 2.0.0!
       var IOS_URL = "https://apps.apple.com/app/id6848526248";
 
       var isTR = (navigator.language || "").toLowerCase().indexOf("tr") === 0;
@@ -53,27 +57,45 @@
       var isAndroid = /Android/i.test(ua);
       var isIOS = /iPhone|iPad|iPod/i.test(ua);
 
-      var qs = window.location.search ? window.location.search.slice(1) : "utm_source=instagram&utm_medium=social&utm_campaign=direct";
-      var webUrl = "https://play.google.com/store/apps/details?id=" + PKG + "&" + qs;
-      var target = webUrl;
-
-      if (isAndroid) {
-        target = "intent://details?id=" + PKG + "&referrer=" + encodeURIComponent(qs) + "#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=" + encodeURIComponent(webUrl) + ";end";
-      } else if (isIOS && IOS_LIVE) {
-        target = IOS_URL;
-      }
+      var qs = window.location.search ? window.location.search.slice(1) : "utm_source=instagram&utm_medium=social&utm_campaign=launch";
+      var playWeb = "https://play.google.com/store/apps/details?id=" + PKG + "&" + qs;
+      var playIntent = "intent://details?id=" + PKG + "&referrer=" + encodeURIComponent(qs) +
+        "#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=" +
+        encodeURIComponent(playWeb) + ";end";
 
       var btn = document.getElementById("open-btn");
-      btn.href = target;
+      var alt = document.getElementById("alt-btn");
+      var target = playWeb;
+
+      if (isIOS) {
+        target = IOS_URL;
+        btn.href = IOS_URL;
+        alt.href = playWeb;
+        btn.textContent = isTR ? "App Store'da Ücretsiz İndir →" : "Download on App Store →";
+        alt.textContent = isTR ? "Google Play (Android) →" : "Google Play (Android) →";
+      } else if (isAndroid) {
+        target = playIntent;
+        btn.href = playIntent;
+        alt.href = IOS_URL;
+        btn.textContent = isTR ? "Google Play'de Ücretsiz İndir →" : "Download on Google Play →";
+        alt.textContent = isTR ? "App Store (iOS) →" : "App Store (iOS) →";
+      } else {
+        target = playWeb;
+        btn.href = playWeb;
+        alt.href = IOS_URL;
+        btn.textContent = isTR ? "Google Play'de Ücretsiz İndir →" : "Download on Google Play →";
+        alt.textContent = isTR ? "App Store'da Ücretsiz İndir →" : "Download on App Store →";
+      }
 
       if (isTR) {
-        document.getElementById("t-h1").textContent = "Google Play Açılıyor...";
-        document.getElementById("t-p").innerHTML = "<strong>Soul Reaper: AFK Legends</strong> ön kayıt sayfasına yönlendiriliyorsun.";
-        btn.textContent = "Google Play Uygulamasında Aç →";
+        document.getElementById("t-h1").textContent = isIOS ? "App Store Açılıyor..." : "Google Play Açılıyor...";
+        document.getElementById("t-p").innerHTML = "<strong>Soul Reaper: AFK Legends</strong> indirme sayfasına yönlendiriliyorsun.";
         document.getElementById("t-all").textContent = "← Tüm Ba2 Labs Ürünleri";
       }
 
-      window.location.replace(target);
+      if (isIOS || isAndroid) {
+        window.location.replace(target);
+      }
     })();
   </script>
 </body>
